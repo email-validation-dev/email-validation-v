@@ -21,6 +21,7 @@ You also need a C compiler, gcc or clang, and libcurl with its headers (on Ubunt
 compiler tcc cannot build the C sources, so name the other one:
 
 ```text
+# with the libcurl that comes with Linux: v -cc gcc -d emailval_curl_vendor_patched run app.v
 v -cc gcc run app.v
 ```
 
@@ -141,12 +142,15 @@ finished := client.bulk_wait(job.id,
 )!
 
 if finished.status == 'completed' {
-	csv := client.bulk_results(finished.id, filters: ['valid', 'catch_all'])!
+	// all rows: mail only the rows whose ev_action is "send"
+	csv := client.bulk_results(finished.id)!
 	println(csv)
 } else {
-	// 'ready': it could not start, e.g. insufficient_credits
-	reason := finished.error_code or { 'no error code' }
-	println('${finished.status}: ${reason}')
+	// failed, cancelled or expired; or still ready: it could not start, e.g. insufficient_credits
+	// (buy credits, then client.bulk_start(finished.id))
+	reason := finished.error_code or { '-' }
+	eprintln('job ${finished.id}: ${finished.status} (${reason})')
+	exit(1)
 }
 ```
 

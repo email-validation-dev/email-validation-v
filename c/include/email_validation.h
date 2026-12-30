@@ -1,5 +1,5 @@
 /*
- * email-validation.org C SDK, version 1.0.0. One header for the whole C API (C11; also includable from C++).
+ * email-validation.org C SDK, version 1.0.1. One header for the whole C API (C11; also includable from C++).
  *
  * Ownership, in one rule: every object or string the SDK hands you has exactly one free function, named after its
  * type (emailval_client_free, emailval_error_free, emailval_validation_result_free, ...; emailval_free for strings
@@ -44,10 +44,10 @@ extern "C" {
 
 /* ---- version and constants ---- */
 
-#define EMAILVAL_VERSION "1.0.0"
+#define EMAILVAL_VERSION "1.0.1"
 #define EMAILVAL_VERSION_MAJOR 1
 #define EMAILVAL_VERSION_MINOR 0
-#define EMAILVAL_VERSION_PATCH 0
+#define EMAILVAL_VERSION_PATCH 1
 
 /** The SDK version the library was built as (the same as EMAILVAL_VERSION for a matching header). */
 EMAILVAL_API const char *emailval_version(void);

@@ -4,6 +4,14 @@ All notable changes to the V SDK. The format follows [Keep a Changelog](https://
 uses [Semantic Versioning](https://semver.org/): a new vocabulary value, option or operation is a minor release; a removed
 or renamed public symbol is a major one.
 
+## [1.0.1] - 2026-12-30
+
+### Changed
+
+- The README's bulk example reads all rows, to mail only those whose `ev_action` is `send`, and stops with an error
+  when the job did not complete. It also names the build flag for the libcurl that comes with Linux. Only the version
+  number changes in the code.
+
 ## [1.0.0] - 2026-12-30
 
 The first version. For V 0.5.3 with gcc on Linux, over the C SDK.
