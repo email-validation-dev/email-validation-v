@@ -681,9 +681,12 @@ bool ev_parse_retry_after(const char *value, double now, int64_t *out) {
 
 /* ---- errors from answers ---- */
 
-/* Whether a text holds 12 characters of the key in a row, or a shorter key as a whole: a proxy in front of the API can
- * repeat the request, and with it the key. */
-static bool quotes_key(const emailval_client *c, const char *text) {
+/* Whether a text holds 12 characters of the key in a row, a shorter key as a whole, or an address (@, or the %40 a URL
+ * has for it): a proxy in front of the API can repeat the request, and an error's text ends in logs. */
+static bool quotes_request(const emailval_client *c, const char *text) {
+  if (strchr(text, '@') != NULL || strstr(text, "%40") != NULL) {
+    return true;
+  }
   size_t len = strlen(c->api_key);
   size_t run = len < 12 ? len : 12;
   char part[13];
@@ -697,11 +700,11 @@ static bool quotes_key(const emailval_client *c, const char *text) {
   return found;
 }
 
-/* Drops the headers that quote the key: a request id goes into errors. */
+/* Drops the headers that quote the key or an address: a request id goes into errors. */
 static void drop_quoting_headers(const emailval_client *c, struct emailval_response *res) {
   size_t kept = 0;
   for (size_t i = 0; i < res->header_count; i++) {
-    if (quotes_key(c, res->headers[i].value)) {
+    if (quotes_request(c, res->headers[i].value)) {
       emailval_free((void *)(uintptr_t)res->headers[i].name);
       emailval_free((void *)(uintptr_t)res->headers[i].value);
     } else {
@@ -729,10 +732,10 @@ emailval_kind ev_error_from_answer(emailval_client *c, int status, const struct 
   if (code != NULL && ev_is_api_error_code(code)) {
     const char *message = emailval_json_string(emailval_json_get(e, "message"), NULL);
     const char *erid = emailval_json_string(emailval_json_get(e, "request_id"), NULL);
-    if (message != NULL && quotes_key(c, message)) {
+    if (message != NULL && quotes_request(c, message)) {
       message = NULL;
     }
-    if (erid != NULL && quotes_key(c, erid)) {
+    if (erid != NULL && quotes_request(c, erid)) {
       erid = NULL;
     }
     k = ev_fail(err, c->a, kind, status, code, message != NULL ? message : code, erid != NULL ? erid : rid, has_retry,

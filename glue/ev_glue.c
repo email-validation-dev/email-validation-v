@@ -8,7 +8,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#define USER_AGENT "email-validation-v/1.0.1"
+#define USER_AGENT "email-validation-v/1.0.2"
 
 /* Around one call: holds a V object on this stack until it is through (ev_glue.h, keep), and hands its error over. */
 #define BEGIN(object)                                                                                                  \

@@ -4,6 +4,12 @@ All notable changes to the V SDK. The format follows [Keep a Changelog](https://
 uses [Semantic Versioning](https://semver.org/): a new vocabulary value, option or operation is a minor release; a removed
 or renamed public symbol is a major one.
 
+## [1.0.2] - 2026-12-31
+
+### Security
+
+- Security fixes. Please update to 1.0.2.
+
 ## [1.0.1] - 2026-12-30
 
 ### Changed

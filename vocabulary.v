@@ -2,7 +2,7 @@ module email_validation
 
 // The words of the API, in its own order. A newer API may send others: they reach you as they are.
 
-pub const version = '1.0.1'
+pub const version = '1.0.2'
 
 pub const default_base_url = 'https://api.email-validation.org'
 
